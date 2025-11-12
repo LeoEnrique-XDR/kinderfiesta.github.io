@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gestión de Imágenes</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body style="padding:20px;">
+
+  <h2>🖼️ Gestión de Imágenes</h2>
+  <div style="margin-bottom:15px;">
+    <button id="btnVolver" class="btn">⬅️ Volver</button>
+  </div>
+
+  <label for="salonSelect"><b>Selecciona un salón:</b></label>
+  <select id="salonSelect" class="btn" style="margin-left:10px;"></select>
+
+  <h3 style="margin-top:20px;">📷 Imágenes del salón</h3>
+  <div id="imagenesContainer" style="display:flex; flex-wrap:wrap; gap:10px; margin-top:10px;"></div>
+
+  <button id="btnAgregarImagen" class="btn" style="margin-top:15px;">➕ Agregar Imagen</button>
+
+  <!-- Modal agregar imagen -->
+  <div id="modalAgregarImagen" class="modal hidden">
+    <div class="modal-content">
+      <button class="close" id="closeModalImagen">✕</button>
+      <h3>Agregar Imagen</h3>
+      <form id="formAgregarImagen">
+        <label>Ruta o archivo:</label>
+        <input type="text" id="imagenRuta" placeholder="uploads/nueva_imagen.jpg" required />
+        <button type="submit" class="btn">Guardar</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const salonSelect = document.getElementById('salonSelect');
+    const imagenesContainer = document.getElementById('imagenesContainer');
+
+    // Cargar lista de salones desde salones.json
+    fetch('salones.json')
+      .then(res => res.json())
+      .then(salones => {
+        salonSelect.innerHTML = salones.map(s => `
+          <option value="${s.id}">${s.nombre}</option>
+        `).join('');
+        cargarImagenes(salones[0].id);
+        salonSelect.addEventListener('change', e => {
+          cargarImagenes(e.target.value);
+        });
+      });
+
+    // Función para cargar imágenes de un salón
+    function cargarImagenes(id) {
+      fetch('salones.json')
+        .then(res => res.json())
+        .then(data => {
+          const salon = data.find(s => s.id == id);
+          if (!salon) return;
+          imagenesContainer.innerHTML = salon.imagenes.map((img, i) => `
+            <div style="border:1px solid #ccc; padding:5px; border-radius:6px;">
+              <img src="${img}" width="150" height="100" style="object-fit:cover; display:block; margin-bottom:5px;">
+              <button class="btn btn-delete" data-salon="${salon.id}" data-index="${i}">🗑️ Eliminar</button>
+            </div>
+          `).join('');
+
+          document.querySelectorAll('.btn-delete').forEach(btn => {
+            btn.addEventListener('click', () => {
+              if (confirm('¿Eliminar esta imagen?')) {
+                fetch('eliminar_imagen.php', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ salon_id: btn.dataset.salon, index: btn.dataset.index })
+                })
+                .then(res => res.json())
+                .then(res => {
+                  alert(res.mensaje);
+                  cargarImagenes(btn.dataset.salon);
+                });
+              }
+            });
+          });
+        });
+    }
+
+    // Modal agregar imagen
+    const modal = document.getElementById('modalAgregarImagen');
+    const closeModal = document.getElementById('closeModalImagen');
+    document.getElementById('btnAgregarImagen').addEventListener('click', () => modal.classList.remove('hidden'));
+    closeModal.addEventListener('click', () => modal.classList.add('hidden'));
+
+    document.getElementById('formAgregarImagen').addEventListener('submit', e => {
+      e.preventDefault();
+      const ruta = document.getElementById('imagenRuta').value.trim();
+      const salon_id = salonSelect.value;
+
+      fetch('agregar_imagen.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ salon_id, ruta })
+      })
+      .then(res => res.json())
+      .then(res => {
+        alert(res.mensaje);
+        modal.classList.add('hidden');
+        cargarImagenes(salon_id);
+      });
+    });
+
+    // Botón volver
+    document.getElementById('btnVolver').addEventListener('click', () => window.close());
+  </script>
+
+</body>
+</html>

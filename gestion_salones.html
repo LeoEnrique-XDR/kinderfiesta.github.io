@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gestión de Salones</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body style="padding:20px;">
+  <h2>Gestión de Salones</h2>
+  <div style="margin-bottom:15px;">
+    <button id="btnAgregarSalon" class="btn">➕ Agregar Salón</button>
+    <button id="btnSalir" class="btn">⬅️ Salir</button>
+  </div>
+
+  <table border="1" width="100%" cellspacing="0" cellpadding="8" style="background:#fff;">
+    <thead style="background:#cde;">
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Teléfono</th>
+        <th>Imagen (ruta)</th>
+        <th>Google Maps</th>
+        <th>Dirección</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody id="tablaSalones"></tbody>
+  </table>
+
+  <!-- MODAL EDITAR / AGREGAR -->
+<div id="modalSalon" class="modal hidden">
+  <div class="modal-content">
+    <button id="closeModalSalon" class="close">✕</button>
+    <h3 id="modalSalonTitulo">Agregar Salón</h3>
+    <form id="formSalon">
+  <input type="hidden" id="salonId" />
+  <label>Nombre:</label>
+  <input type="text" id="salonNombre" required />
+  <label>Teléfono:</label>
+  <input type="text" id="salonTelefono" required />
+  <label>Imagen (URL o ruta):</label>
+  <input type="text" id="salonImagen" required />
+  <label>Link de Maps:</label>
+  <input type="text" id="salonMaps" required />
+  <label>Dirección:</label>
+  <input type="text" id="salonDireccion" required />
+  <button type="submit" class="btn">Guardar</button>
+</form>
+
+  </div>
+</div>
+
+  <script>
+function cargarTablaSalones() {
+  fetch('salones.json')
+    .then(res => res.json())
+    .then(data => {
+      const tbody = document.getElementById('tablaSalones');
+      tbody.innerHTML = data.map(salon => `
+        <tr>
+          <td>${salon.id}</td>
+          <td>${salon.nombre}</td>
+          <td>${salon.telefono}</td>
+          <td>${salon.imagen}</td>
+          <td><a href="${salon.maps}" target="_blank">Ver mapa</a></td>
+          <td>${salon.direccion || '(sin dirección)'}</td>
+          <td>
+            <button class="btn btn-edit" data-id="${salon.id}">✏️ Editar</button>
+            <button class="btn btn-delete" data-id="${salon.id}">🗑️ Eliminar</button>
+          </td>
+        </tr>
+      `).join('');
+
+      // Asignar eventos a los botones de eliminar
+      document.querySelectorAll('.btn-delete').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.id;
+          if(confirm('¿Seguro que quieres eliminar este salón?')) {
+            fetch('eliminar_salon.php', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ id })
+            })
+            .then(res => res.json())
+            .then(res => {
+              alert(res.mensaje);
+              // Volver a cargar la tabla para reflejar cambios
+              cargarTablaSalones();
+            });
+          }
+        });
+      });
+
+      document.querySelectorAll('.btn-edit').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.id;
+          const salon = data.find(s => s.id == id);
+          if(!salon) return;
+
+          // Abrir modal y llenar datos
+          document.getElementById('modalSalonTitulo').textContent = 'Editar Salón';
+          document.getElementById('salonId').value = salon.id;
+          document.getElementById('salonNombre').value = salon.nombre;
+          document.getElementById('salonTelefono').value = salon.telefono;
+          document.getElementById('salonImagen').value = salon.imagen;
+          document.getElementById('salonMaps').value = salon.maps || '';
+          document.getElementById('salonDireccion').value = salon.direccion || '';
+
+
+          document.getElementById('modalSalon').classList.remove('hidden');
+        });
+      });
+
+    });
+}
+
+// BOTÓN AGREGAR SALÓN
+document.getElementById('btnAgregarSalon').addEventListener('click', () => {
+  document.getElementById('modalSalonTitulo').textContent = 'Agregar Salón';
+  document.getElementById('salonId').value = '';
+  document.getElementById('salonNombre').value = '';
+  document.getElementById('salonTelefono').value = '';
+  document.getElementById('salonImagen').value = '';
+  document.getElementById('salonMaps').value = '';
+  document.getElementById('salonDireccion').value = '';
+
+  document.getElementById('modalSalon').classList.remove('hidden');
+});
+
+
+// FORMULARIO AGREGAR / EDITAR
+document.getElementById('formSalon').addEventListener('submit', e => {
+  e.preventDefault();
+
+  const id = document.getElementById('salonId').value;
+  const nombre = document.getElementById('salonNombre').value;
+  const telefono = document.getElementById('salonTelefono').value;
+  const imagen = document.getElementById('salonImagen').value;
+  const maps = document.getElementById('salonMaps').value;
+  const direccion = document.getElementById('salonDireccion').value;
+
+
+  if(id) {
+    // Editar
+    fetch('editar_salon.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id, nombre, telefono, imagen, maps, direccion })
+    })
+    .then(res => res.json())
+    .then(res => {
+      alert(res.mensaje);
+      document.getElementById('modalSalon').classList.add('hidden');
+      cargarTablaSalones();
+    });
+  } else {
+  // Agregar nuevo salón
+  fetch('agregar_salon.php', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ nombre, telefono, imagen, maps, direccion })
+  })
+  .then(res => res.json())
+  .then(res => {
+    alert(res.mensaje);
+    document.getElementById('modalSalon').classList.add('hidden');
+    cargarTablaSalones(); // Recargar tabla para mostrar el nuevo salón
+  });
+}
+});
+
+// Cerrar modal
+document.getElementById('closeModalSalon').addEventListener('click', () => {
+  document.getElementById('modalSalon').classList.add('hidden');
+});
+
+// Cargar tabla al inicio
+cargarTablaSalones();
+
+// Botón salir
+document.getElementById('btnSalir').addEventListener('click', () => {
+  window.close();
+});
+</script>
+
+</body>
+</html>

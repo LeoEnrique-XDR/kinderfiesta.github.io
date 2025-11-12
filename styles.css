@@ -1,0 +1,1480 @@
+/* ============================ */
+/* 🌊 ESTILO AZUL MODERNO */
+/* ============================ */
+
+/* Colores base: tonos azules */
+:root {
+  --bg: #e6f0fa;            /* Fondo general azul claro */
+  --card: #ffffff;           /* Tarjetas blancas */
+  --accent: #1e6fbf;         /* Azul principal */
+  --accent-hover: #4a90e2;   /* Azul brillante al hover */
+  --muted: #5f5f5f;          
+  --stars: #ffd700;          /* Estrellas doradas */
+
+  --btn-bg: #1e6fbf;
+  --btn-hover: #4a90e2;
+  --btn-color: #ffffff;
+}
+
+/* Tipografía general */
+* {
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+  transition: all 0.2s ease;
+}
+
+/* Fondo general */
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #e6f0fa, #d9e6f9, #f0f5fb);
+  color: #2b2b2b;
+}
+
+/* Encabezado */
+.topbar {
+  display: flex;
+  justify-content: center; 
+  align-items: center;
+  height: 120px;          /* alto fijo más pequeño */
+  padding: 0 24px;       /* solo padding horizontal */
+  background: linear-gradient(90deg, #1a4f8b, #3d6fbf); /* azul oscuro */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+
+.topbar h1 {
+  font-size: 4rem;         
+  font-weight: 900;
+  background: linear-gradient(90deg, #f0f8ff, #a0c8f0, #87bbeb); /* tonos claros */
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+
+/* Contenedor principal */
+.container {
+  padding: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Cuadrícula de tarjetas */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(260px,1fr));
+  gap: 20px;
+}
+
+/* Tarjetas */
+.card {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  border: 1px solid #d0d8e6;
+  position: relative;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(30,111,191,0.25);
+}
+
+.card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+/* Títulos y texto */
+.card h3 {
+  color: #1e4f8b;
+  font-size: 1.2rem;
+  margin: 6px 0 4px;
+}
+
+.meta {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* Botones */
+.btn {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: none;
+  background: var(--btn-bg);
+  color: var(--btn-color);
+  font-weight: 600;
+  margin-top: 8px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--btn-hover);
+  transform: scale(1.05);
+}
+
+/* Buscador */
+.search-container {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+#searchInput {
+  width: 90%;
+  max-width: 400px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 2px solid var(--accent);
+  background: #eaf0fb;
+  font-size: 1rem;
+  color: #2b2b2b;
+}
+
+#searchInput:focus {
+  border-color: var(--accent-hover);
+  box-shadow: 0 4px 12px rgba(74,144,226,0.2);
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 16px;
+  max-width: 700px;
+  width: 90%;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  position: relative;
+}
+
+/* Botón cerrar modal */
+.close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 20px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.close:hover {
+  transform: scale(1.2);
+}
+
+.hidden { display: none; }
+
+/* Estrellas */
+.stars {
+  display: inline-flex;
+  font-size: 3rem;
+  gap: 5px;
+}
+
+.star {
+  cursor: pointer;
+  color: gold;
+  text-align: center;
+  font-size: 3rem;
+  -webkit-text-stroke: 0.8px black; /* borde fino negro */
+  background: none;
+  width: auto;
+  height: auto;
+  line-height: normal;
+}
+
+.star:hover {
+  color: #4a90e2; /* azul brillante al pasar el mouse */
+}
+
+/* Comentarios */
+.comments-section textarea {
+  width: 100%;
+  margin-top: 5px;
+  padding: 5px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  resize: none;
+}
+
+.comments-section button {
+  margin-top: 5px;
+  padding: 5px 10px;
+  border: none;
+  background: var(--accent);
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.comments-section button:hover {
+  background: var(--accent-hover);
+}
+
+#commentsList li {
+  margin-bottom: 5px;
+  padding: 3px 5px;
+  background: #f0f5fb;
+  border-radius: 4px;
+}
+
+.search-container {
+  text-align: center;
+  margin: 20px 0 18px; /* margen superior e inferior */
+}
+
+/* Galería - imágenes más grandes */
+#galleryContainer img, #galleryContainer video {
+  width: 300px;       /* más ancho */
+  height: 200px;      /* más alto */
+  margin: 8px;        /* espacio entre ellas reducido */
+  object-fit: cover;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#galleryContainer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center; /* centra las imágenes */
+  gap: 10px;               /* espacio uniforme entre imágenes */
+}
+
+.gallery img:hover {
+  transform: scale(1.05);
+}
+
+/* --- Galería --- */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.gallery-img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.gallery-img:hover {
+  transform: scale(1.05);
+}
+
+/* --- Lightbox --- */
+#lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.9);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+#lightbox.show {
+  display: flex;
+}
+
+#lightbox img {
+  max-width: 95%;
+  max-height: 90%;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(255,255,255,0.3);
+}
+
+.nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,0.2);
+  border: none;
+  color: white;
+  font-size: 3rem;
+  cursor: pointer;
+  padding: 10px 20px;
+  border-radius: 50%;
+  transition: background 0.3s;
+}
+
+.nav-btn:hover {
+  background: rgba(255,255,255,0.5);
+}
+
+#prevBtn {
+  left: 30px;
+}
+
+#nextBtn {
+  right: 30px;
+}
+
+#closeLightbox {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+/* Contenedor del botón en la galería */
+#galleryModal .btn {
+  display: block;       /* que ocupe su propio espacio */
+  margin: 20px auto;    /* arriba/abajo 20px, centrado horizontal */
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#galleryContainer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center; /* centra las imágenes */
+  gap: 10px;
+}
+
+.user-profile {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+}
+
+.profile-dropdown {
+  position: absolute;
+  top: 30px;
+  right: 0;
+  background: #fff;
+  border: 1px solid #ccc;
+  padding: 10px;
+  border-radius: 6px;
+  width: 200px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.profile-dropdown.hidden { display: none; }
+
+/* ============================ */
+/* 💠 BOTÓN DE PERFIL USUARIO  */
+/* ============================ */
+#profileBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent, #1e6fbf);
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: none;
+  border-radius: 30px;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+
+#profileBtn:hover {
+  background: var(--accent-hover, #4a90e2);
+  transform: scale(1.05);
+}
+
+/* Si lleva un icono de perfil (por ejemplo un círculo o avatar) */
+#profileBtn img {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+}
+
+/* ============================ */
+/* 🔽 MENÚ DESPLEGABLE PERFIL  */
+/* ============================ */
+#profileDropdown {
+  position: absolute;
+  top: 50px;
+  right: 0;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  padding: 10px 0;
+  width: 220px;
+  font-family: 'Poppins', sans-serif;
+  z-index: 10;
+}
+
+#profileDropdown.hidden {
+  display: none;
+}
+
+#profileDropdown div,
+#profileDropdown button {
+  padding: 10px 16px;
+  text-align: left;
+  border: none;
+  width: 100%;
+  background: none;
+  color: #333;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: 0.3s;
+}
+
+#profileDropdown div:hover,
+#profileDropdown button:hover {
+  background-color: #f0f5fb;
+  color: #1e6fbf;
+}
+
+/* === Botón del usuario en el encabezado === */
+.user-button {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* Espacio entre icono y texto */
+  background-color: white; /* Fondo blanco */
+  color: #0a3d91; /* Azul del sitio */
+  border: none;
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.user-button:hover {
+  background-color: #f0f4ff;
+  transform: scale(1.05);
+}
+
+/* Icono del usuario (personita) */
+.user-button img {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* === Menú desplegable de perfil === */
+.profile-menu {
+  position: absolute;
+  top: 55px;
+  right: 15px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  padding: 16px;
+  width: 220px;
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.profile-menu.active {
+  display: flex;
+}
+
+/* Encabezado dentro del perfil */
+.profile-menu h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #0a3d91;
+  text-align: left;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e6e6e6;
+}
+
+/* Botones dentro del menú (guardar, cerrar sesión) */
+.profile-menu button {
+  background-color: #0a3d91;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-family: 'Poppins', sans-serif;
+  transition: background-color 0.3s ease;
+}
+
+.profile-menu button:hover {
+  background-color: #062c6f;
+}
+
+/* Espacio general dentro del menú */
+.profile-item {
+  padding: 6px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* === Botón del usuario en el encabezado === */
+.user-button {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* espacio entre el ícono 👤 y el nombre */
+  background-color: white; /* fondo blanco para que resalte en header azul */
+  color: #0a3d91;
+  border: none;
+  border-radius: 25px;
+  padding: 8px 14px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.user-button:hover {
+  background-color: #eaf1ff;
+  transform: scale(1.05);
+}
+
+/* === Menú desplegable del perfil === */
+.profile-menu {
+  position: absolute;
+  top: 60px;
+  right: 15px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+  padding: 18px;
+  width: 230px;
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.profile-menu.active {
+  display: flex;
+}
+
+/* Título del perfil */
+.profile-menu h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #0a3d91;
+  text-align: left;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+/* Campo de texto o datos del perfil */
+.profile-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+
+.profile-item label {
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.profile-item input {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+}
+
+/* Botones dentro del menú */
+.profile-menu button {
+  background-color: #0a3d91;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-family: 'Poppins', sans-serif;
+  transition: background-color 0.3s ease;
+}
+
+.profile-menu button:hover {
+  background-color: #072f73;
+}
+
+/* === PERFIL DE USUARIO MODERNO === */
+
+.user-section {
+  position: relative;
+}
+
+.user-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: white;
+  color: #0a3d91;
+  border: none;
+  border-radius: 25px;
+  padding: 8px 14px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.user-button:hover {
+  background-color: #eaf1ff;
+  transform: scale(1.05);
+}
+
+.profile-menu {
+  position: absolute;
+  top: 55px;
+  right: 0;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+  padding: 18px;
+  width: 230px;
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+  font-family: 'Poppins', sans-serif;
+  z-index: 1000;
+}
+
+.profile-menu.active {
+  display: flex;
+}
+
+.profile-menu h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #0a3d91;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.profile-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.profile-item label {
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.profile-item input {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+}
+
+.profile-menu button {
+  background-color: #0a3d91;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-family: 'Poppins', sans-serif;
+  transition: background-color 0.3s ease;
+}
+
+.profile-menu button:hover {
+  background-color: #072f73;
+}
+
+/* 🔹 Sección de usuario (arriba a la derecha) */
+.user-section {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Botón de usuario 👤 + nombre */
+.user-button {
+  background-color: #fff;
+  color: #007bff;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 20px;
+  padding: 8px 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.3s ease;
+}
+
+.user-button:hover {
+  background-color: #eaf2ff;
+}
+
+/* Menú desplegable */
+.profile-menu {
+  position: absolute;
+  top: 110%;
+  right: 0;
+  background: #fff;
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+  width: 220px;
+  display: none; /* 🔸Oculto por defecto */
+  flex-direction: column;
+  gap: 10px;
+  z-index: 100;
+}
+
+.profile-menu.active {
+  display: flex; /* 🔸Se muestra al hacer clic */
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+/* Encabezado del perfil */
+.profile-menu h3 {
+  margin: 0 0 10px 0;
+  font-size: 18px;
+  font-weight: bold;
+  color: #007bff;
+  text-align: center;
+}
+
+/* Campo editable */
+.profile-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.profile-item input {
+  padding: 6px 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  outline: none;
+}
+
+/* Botones del perfil */
+#saveNameBtn,
+#logoutBtn {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+#saveNameBtn:hover,
+#logoutBtn:hover {
+  background-color: #0056b3;
+}
+
+/* Animación suave */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* 🔹 Encabezado principal */
+.topbar {
+  background-color: #0a3d91;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* deja el título a la izquierda y usuario a la derecha */
+  padding: 10px 30px;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* 🔹 Contenedor del usuario */
+.user-section {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* 🔹 Botón del usuario (👤 + nombre) */
+.user-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: white;
+  color: #0a3d91;
+  border: none;
+  border-radius: 25px;
+  padding: 8px 14px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600; /* más negrita */
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.user-button:hover {
+  background-color: #f0f0f0;
+}
+
+/* 🔹 Menú desplegable */
+.profile-menu {
+  position: absolute;
+  top: 110%;
+  right: 0;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  padding: 16px;
+  width: 230px;
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  font-family: 'Poppins', sans-serif;
+  z-index: 1000;
+}
+
+.profile-menu.active {
+  display: flex;
+}
+
+/* 🔹 Estilo interno del menú */
+.profile-menu h3 {
+  margin-top: 0;
+  font-size: 1rem;
+  color: #0a3d91;
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 5px;
+  margin-bottom: 10px;
+}
+
+.profile-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.profile-item input {
+  padding: 6px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+/* 🔹 Botones del menú */
+.profile-menu button {
+  background-color: #0a3d91;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+  font-family: 'Poppins', sans-serif;
+}
+
+.profile-menu button:hover {
+  background-color: #072d6f;
+}
+
+/* Contenedor logo + título */
+.logo-title {
+  display: flex;
+  align-items: center;
+  gap: 12px; /* espacio entre logo y texto */
+}
+
+.logo-title img.logo {
+  width: 100px; /* ajusta tamaño */
+  height: 100px;
+  border-radius: 50%; /* forma circular */
+}
+
+/* Ajustar título si es necesario */
+.logo-title h1 {
+  font-size: 4rem; /* tamaño más pequeño que en login si quieres */
+  font-weight: 900;
+  background: linear-gradient(90deg, #c2d3e2, #8ab2da, #619acf);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  margin: 0;
+}
+
+.comentarios-section {
+  margin: 30px auto;
+  max-width: 700px;
+  background: #f9fafc;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.comentario-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.user-name-label {
+  font-weight: bold;
+  color: #333;
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#stars {
+  color: gold;
+  cursor: pointer;
+  font-size: 20px;
+}
+
+#commentText {
+  width: 100%;
+  height: 100px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  padding: 10px;
+  resize: none;
+  font-size: 15px;
+}
+
+#sendCommentBtn {
+  background-color: #0078d7;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.comment {
+  background: white;
+  border-radius: 10px;
+  padding: 15px;
+  margin-top: 15px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.comment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.comment-name {
+  font-weight: bold;
+  color: #0078d7;
+}
+
+.comment-date {
+  font-size: 13px;
+  color: #888;
+}
+
+.comment-stars {
+  color: gold;
+  margin-bottom: 5px;
+}
+
+.edit-btn {
+  background: #ffb703;
+  border: none;
+  color: #333;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+#addCommentBtn {
+  background-color: #6c757d;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#addCommentBtn:enabled,
+#addCommentBtn[style*="pointer-events: auto"] {
+  background-color: #007bff;
+}
+
+.btn-admin {
+  background-color: #ffd966;
+  border: 1px solid #bfa93a;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-admin:hover {
+  background-color: #ffe783;
+}
+
+.admin-panel {
+  background: #fffbe6;
+  border: 1px solid #f0d857;
+  padding: 16px;
+  margin: 12px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.btn-admin {
+  background-color: #ffd966;
+  border: 1px solid #bfa93a;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-admin:hover {
+  background-color: #ffe783;
+}
+
+.admin-panel {
+  background: #fffbe6;
+  border: 1px solid #f0d857;
+  padding: 16px;
+  margin: 12px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Botón Admin estilizado */
+.btn-admin {
+  background-color: #f3f6f8;   /* azul bonito */
+  color: #0e7de6;                 /* texto blanco */
+  border: none;                /* sin borde por defecto */
+  border-radius: 8px;          /* bordes redondeados */
+  padding: 10px 18px;          /* espacio interno */
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2); /* sombra suave */
+  transition: background-color 0.3s, transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-admin:hover {
+  background-color: #0056b3;   /* azul más oscuro al pasar el mouse */
+  transform: scale(1.05);      /* pequeño efecto de zoom */
+  box-shadow: 0 6px 12px rgba(0,0,0,0.3); /* sombra más intensa */
+}
+
+/* Contenedor del dropdown */
+.dropdown {
+  position: absolute;
+  top: 50px; /* debajo del botón */
+  right: 10px;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  min-width: 180px;
+  z-index: 1000;
+}
+
+/* Elementos del dropdown */
+.dropdown-item {
+  padding: 10px 16px;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  font-size: 15px;
+  transition: background 0.2s;
+}
+
+.dropdown-item:hover {
+  background-color: #007bff;
+  color: #fff;
+  border-radius: 8px;
+}
+
+.admin-dropdown {
+  min-width: 200px;
+}
+
+.dropdown-item {
+  padding: 6px 10px;
+  cursor: pointer;
+  font-weight: bold;
+  border-bottom: 1px solid #ddd;
+  position: relative;
+}
+
+.dropdown-item:hover {
+  background: #f0f0f0;
+}
+
+.submenu {
+  margin-left: 10px;
+  margin-top: 4px;
+  border-left: 2px solid #ccc;
+  padding-left: 5px;
+}
+
+.submenu-item {
+  padding: 4px 8px;
+  cursor: pointer;
+}
+
+.submenu-item:hover {
+  background: #e0e0e0;
+}
+
+/* Botón Panel de Administrador */
+.btn-admin, .btn-admin-logged {
+    background-color: #0a58ca;   /* Azul principal */
+    color: #fff;                 /* Texto blanco */
+    font-weight: bold;           /* Texto más negrita */
+    border: 2px solid #0a58ca;  /* Borde azul igual al fondo */
+    border-radius: 8px;          /* Esquinas redondeadas */
+    padding: 8px 16px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: none;            /* Sin efecto hover */
+}
+
+.btn-admin:hover, .btn-admin-logged:hover {
+    background-color: #0a58ca;  /* Mantiene azul al pasar el mouse */
+    color: #fff;                 /* Texto sigue blanco */
+}
+
+/* Botón principal Panel de Administrador */
+.btn-admin, .btn-admin-logged {
+    background-color: #0a58ca;   /* Azul principal */
+    color: #fff;                 /* Texto blanco */
+    font-weight: bold;           /* Texto más negrita */
+    border: 2px solid #0a58ca;  /* Borde azul igual al fondo */
+    border-radius: 8px;          /* Esquinas redondeadas */
+    padding: 8px 16px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: none;            /* Sin efecto hover */
+}
+
+.btn-admin:hover, .btn-admin-logged:hover {
+    background-color: #0a58ca;  /* Mantiene azul al pasar el mouse */
+    color: #fff;                 /* Texto sigue blanco */
+}
+
+/* Botones de submenu (Insertar, Eliminar, Actualizar, Revisar, etc.) */
+.submenu-item {
+    background-color: #ffffff;   /* Azul */
+    color: #0a58ca;                 /* Texto blanco */
+    font-weight: bold;
+    border-radius: 6px;
+    padding: 6px 12px;
+    margin: 4px 0;
+    cursor: pointer;
+    transition: none;            /* Sin efecto hover */
+    display: block;
+    text-align: left;
+}
+
+.submenu-item:hover {
+    background-color: #0a58ca;  /* No cambia al pasar el mouse */
+    color: #fff;
+}
+
+/* Botones “Gestionar …” (padres del submenu) */
+.dropdown-item.parent {
+    background-color: #ffffff;   /* Azul */
+    color: #0a58ca;  
+    font-weight: bold;
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin: 6px 0;
+    cursor: pointer;
+    transition: none;            
+    user-select: none;           /* Evita selección accidental al hacer clic */
+}
+.dropdown-item.parent:hover {
+    background-color: #0a58ca;  
+    color: #fff;
+}
+
+/* styles.css */
+#galleryContainer {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    justify-items: center;
+}
+
+.gallery-img {
+    width: 100%;
+    height: 150px; /* puedes ajustar altura */
+    object-fit: cover;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: transform 0.2s;
+}
+
+.gallery-img:hover {
+    transform: scale(1.05);
+}
+
+#galleryContainer {
+    display: flex;          /* organiza en fila */
+    flex-wrap: wrap;        /* permite varias filas */
+    gap: 10px;              /* espacio entre imágenes */
+    justify-content: flex-start; /* alinea al inicio */
+}
+
+#galleryContainer img {
+    width: 150px;           /* tamaño de cada miniatura */
+    height: 100px;          /* tamaño fijo, se recorta si es necesario */
+    object-fit: cover;      /* recorta la imagen para encajar */
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+#galleryContainer img:hover {
+    transform: scale(1.05);
+}
+
+#galleryContainer {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 10px;
+}
+
+#galleryContainer img.gallery-img {
+    width: 100%;       /* ocupa todo el ancho de la celda */
+    height: 120px;     /* altura uniforme */
+    object-fit: cover; /* recorta proporcionalmente si la imagen no es cuadrada */
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#galleryContainer {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 10px;
+    max-height: 70vh; /* para que no se desborde verticalmente */
+    overflow-y: auto;
+    padding: 5px;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.admin-table th, .admin-table td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: center;
+}
+
+.admin-table th {
+  background: #333;
+  color: #fff;
+}
+
+#adminPanel {
+  padding: 20px;
+}
+
+#modalSalon input {
+  display: block;
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 6px;
+}
+
+/* 🔒 Oculta solo los botones de gestión */
+
+
+/* 🔒 Forzar ocultar el botón "Gestionar Salones" */
+#btnGestionarSalones {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  position: absolute !important;
+  top: -9999px !important;
+}
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  width: 300px;
+  text-align: center;
+}
+
+.hidden {
+  display: none;
+}
+
+.close {
+  float: right;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  font-size: 18px;
+}
+
+.login-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 250px;
+  margin: 40px auto;
+}
+.login-box input, .login-box button {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.login-box {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  border: 2px solid #ccc;
+  padding: 25px 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  width: 300px;
+  text-align: center;
+  z-index: 9999;
+}
+
+.login-box h2 {
+  margin-bottom: 15px;
+  font-size: 20px;
+  color: #222;
+}
+
+.login-box input {
+  display: block;
+  width: 100%;
+  margin: 8px 0;
+  padding: 8px;
+  border: 1px solid #aaa;
+  border-radius: 6px;
+}
+
+.login-box button {
+  background: #28a745;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 10px;
+  transition: background 0.3s;
+}
+
+.login-box button:hover {
+  background: #218838;
+}
+
+/* Aumentar ancho del modal de detalle de salón */
+#detalleModal .modal-content {
+    width: 80%;       /* antes podía ser 50% u otro valor */
+    max-width: 800px; /* ancho máximo para pantallas grandes */
+    min-width: 400px; /* opcional, ancho mínimo para no verse muy pequeño */
+    padding: 20px;    /* para que el contenido no esté pegado a los bordes */
+    box-sizing: border-box;
+}
+
+/* Galería del modal */
+#galleryContainer {
+  flex: 1;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); /* 🔹 columnas más grandes */
+  gap: 25px;
+  justify-items: center;
+  padding: 10px;
+}
+
+#galleryContainer img {
+  width: 100%;
+  height: 280px; /* 🔹 altura más grande */
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s ease;
+}
+
+#galleryContainer img:hover {
+  transform: scale(1.04);
+}

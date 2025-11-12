@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>KinderFiesta</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Encabezado -->
+  <header class="topbar">
+    <div class="logo-title">
+      <img src="logo/logokf.jpg" alt="Logo KinderFiesta" class="logo">
+      <h1>KinderFiesta</h1>
+    </div>
+
+    <!-- Botón Admin -->
+    <div class="admin-access">
+      <button id="adminAccessBtn" class="btn-admin">🔑 Admin</button>
+      <button id="btnGestionSalones" class="btn hidden">🛠 Gestión de Salones</button>
+    </div>
+  </header>
+
+  <!-- Dropdown jerárquico -->
+  <div id="adminDropdown" class="admin-dropdown hidden"></div>
+
+<!-- Modal clave Admin -->
+<div id="adminModal" class="modal hidden" role="dialog" aria-hidden="true">
+  <div class="modal-content">
+    <button class="close" id="closeAdminModal">✕</button>
+    <div class="login-box">
+      <h2>Panel de Administración</h2>
+      <input type="text" id="usuario" placeholder="Usuario" autocomplete="new-password" name="usuario">
+<input type="password" id="clave" placeholder="Clave" autocomplete="new-password" name="clave">
+
+      <button id="btnEntrar">Entrar</button>
+    </div>
+  </div>
+</div>
+
+
+
+  <!-- MODAL PANEL DE ADMINISTRACIÓN -->
+<div id="panelAdminModal" class="modal hidden" role="dialog" aria-hidden="true">
+  <div class="modal-content">
+    <button class="close" id="closePanelAdmin">✕</button>
+    <h3>Panel de Administración</h3>
+    <div class="admin-buttons" style="display:flex; flex-direction:column; gap:10px; margin-top:15px;">
+      <button id="btnPanelGestionSalones" class="btn">Gestión de Salones</button>
+      <button id="btnPanelGestionComentarios" class="btn">Gestión de Comentarios</button>
+      <button id="btnPanelGestionImagenes" class="btn">Gestión de Imágenes</button>
+    </div>
+  </div>
+</div>
+
+
+  <!-- BUSCADOR -->
+  <div class="search-container" style="margin:20px;">
+    <input type="text" id="searchInput" placeholder="Buscar salón..." style="width:100%; padding:8px; font-size:16px; border-radius:6px; border:2px solid #000;">
+  </div>
+
+  <!-- CONTENEDOR DE SALONES -->
+  <main class="container" style="padding:0 20px;">
+    <section id="salonesList" class="grid" style="display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:20px;"></section>
+  </main>
+  
+
+  <!-- MODAL DETALLE SALÓN -->
+  <div id="detalleModal" class="modal hidden" role="dialog" aria-hidden="true">
+    <div class="modal-content">
+      <button class="close" id="closeModal">✕</button>
+      <div id="detalle"></div>
+    </div>
+  </div>
+
+<!-- MODAL GALERÍA -->
+<div id="galleryModal" class="modal hidden" role="dialog" aria-hidden="true">
+  <div class="modal-content" style="
+      width: 85%;
+      max-width: 1000px;
+      height: 85vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      border-radius: 14px;
+      padding: 20px;
+  ">
+    <button class="close" id="closeGalleryModal" style="align-self: flex-end;">✕</button>
+
+    <!-- 📸 Contenedor de imágenes -->
+    <div id="galleryContainer" style="
+        flex: 1;
+        overflow-y: auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 20px;
+        justify-items: center;
+        padding: 10px;
+    "></div>
+
+    <!-- ➕ Botón al final -->
+    <div style="text-align: center; margin-top: 10px;">
+      <button id="addGalleryBtn" class="btn" style="
+          font-size: 18px;
+          padding: 12px 28px;
+          border-radius: 12px;
+          background-color: #4CAF50;
+          color: white;
+          border: none;
+          cursor: pointer;
+          transition: background 0.2s ease;
+      ">➕ Agregar Imagen</button>
+    </div>
+  </div>
+</div>
+
+
+  <!-- Sección principal -->
+<div id="main-content">
+  <button id="btnGestionarSalones">⚙ Gestionar Salones</button>
+  <div id="listaSalones"></div>
+</div>
+
+<!-- Sección de gestión (inicialmente oculta) -->
+<div id="gestion-salones" style="display:none;">
+  <h2>Gestión de Salones</h2>
+
+  <div id="listaGestionSalones"></div>
+
+  <button id="btnAgregarSalon">➕ Agregar Salón</button>
+  <button id="btnSalirGestion">⬅ Salir</button>
+</div>
+
+
+
+  <!-- 🧱 MODAL AGREGAR/EDITAR SALÓN -->
+  <div id="modalSalon" class="modal hidden">
+    <div class="modal-content">
+      <button id="closeModalSalon" class="close">✕</button>
+      <h3 id="modalSalonTitulo">Agregar Salón</h3>
+      <form id="formSalon">
+        <input type="hidden" id="salonId" />
+        <label>Nombre:</label>
+        <input type="text" id="salonNombre" required />
+        <label>Teléfono:</label>
+        <input type="text" id="salonTelefono" required />
+        <label>Imagen (URL o ruta):</label>
+        <input type="text" id="salonImagen" required />
+        <label>Link de Maps:</label>
+        <input type="text" id="salonMaps" required />
+        <button type="submit" class="btn">Guardar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Script Admin -->
+  <script>
+    let adminLogged = false;
+
+    const adminBtn = document.getElementById('adminAccessBtn');
+    const btnGestionSalones = document.getElementById('btnGestionSalones');
+    const adminModal = document.getElementById('adminModal');
+    const closeAdminModal = document.getElementById('closeAdminModal');
+    const verificarClaveBtn = document.getElementById('verificarClaveBtn');
+
+    function activateAdmin() {
+      adminLogged = true;
+      adminBtn.textContent = 'Panel de Administrador';
+      adminBtn.classList.add('btn-admin-logged');
+
+      // Mostrar botón de gestión de salones
+      btnGestionSalones.classList.remove('hidden');
+    }
+
+    // Botón abrir panel de salones
+    // Botón abrir panel de salones (abrir gestion_salones.html)
+btnGestionSalones.addEventListener('click', () => {
+  window.open('gestion_salones.html', '_blank'); // abre la página de gestión en nueva ventana/pestaña
+});
+
+
+    adminBtn.addEventListener('click', () => {
+      if (!adminLogged) {
+        adminModal.classList.remove('hidden');
+      }
+    });
+
+    closeAdminModal.addEventListener('click', () => adminModal.classList.add('hidden'));
+
+  // *Botón Entrar*
+  document.getElementById('btnEntrar').addEventListener('click', () => {
+    const usuario = document.getElementById('usuario').value.trim();
+    const clave = document.getElementById('clave').value.trim();
+
+    fetch('login_admin.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ usuario, clave })
+    })
+    .then(res => res.json())
+    .then(res => {
+      if (res.success) {
+        adminModal.classList.add('hidden');
+        activateAdmin(); 
+        alert('✅ Bienvenido ' + res.usuario);
+      } else {
+        alert('❌ ' + res.mensaje);
+      }
+    })
+    .catch(err => console.error('Error al conectar:', err));
+  });
+
+
+    const panelAdminModal = document.getElementById('panelAdminModal');
+const closePanelAdmin = document.getElementById('closePanelAdmin');
+const btnPanelGestionSalones = document.getElementById('btnPanelGestionSalones');
+const btnPanelGestionComentarios = document.getElementById('btnPanelGestionComentarios');
+const btnPanelGestionImagenes = document.getElementById('btnPanelGestionImagenes');
+
+// Abrir Panel de Admin después de login
+function openPanelAdmin() {
+  panelAdminModal.classList.remove('hidden');
+}
+
+// Cerrar Panel de Admin
+closePanelAdmin.addEventListener('click', () => panelAdminModal.classList.add('hidden'));
+
+// Botones internos del Panel
+btnPanelGestionSalones.addEventListener('click', () => {
+  window.open('gestion_salones.html', '_blank'); // abre gestión de salones
+});
+
+btnPanelGestionComentarios.addEventListener('click', () => {
+  window.open('gestion_comentarios.html', '_blank');
+});
+
+btnPanelGestionImagenes.addEventListener('click', () => {
+  window.open('gestion_imagenes.html', '_blank');
+});
+
+// Modificar la función activateAdmin para abrir automáticamente el Panel
+function activateAdmin() {
+  adminLogged = true;
+  adminBtn.textContent = 'Panel de Administrador';
+  adminBtn.classList.add('btn-admin-logged');
+
+  // Mostrar modal del Panel de Admin
+  openPanelAdmin();
+}
+
+  </script>
+
+  
+
+  <!-- Tu script principal -->
+  <script src="app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gestión de Comentarios</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body style="padding:20px;">
+  <h2>Gestión de Comentarios</h2>
+  <div style="margin-bottom:15px;">
+    <label>Salón ID:</label>
+    <input type="number" id="salonIdInput" min="1" placeholder="Ej: 1" />
+    <button id="btnCargar" class="btn">🔄 Cargar Comentarios</button>
+    <button id="btnSalir" class="btn">⬅️ Salir</button>
+  </div>
+
+  <table border="1" width="100%" cellspacing="0" cellpadding="8" style="background:#fff;">
+    <thead style="background:#cde;">
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Comentario</th>
+        <th>Estrellas</th>
+        <th>Fecha</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody id="tablaComentarios"></tbody>
+  </table>
+
+  <!-- MODAL EDITAR -->
+  <div id="modalComentario" class="modal hidden">
+    <div class="modal-content">
+      <button id="closeModalComentario" class="close">✕</button>
+      <h3 id="modalComentarioTitulo">Editar Comentario</h3>
+      <form id="formComentario">
+        <input type="hidden" id="comentarioId" />
+        <label>Nombre:</label>
+        <input type="text" id="comentarioNombre" required />
+        <label>Comentario:</label>
+        <textarea id="comentarioTexto" required></textarea>
+        <label>Estrellas (1-5):</label>
+        <input type="number" id="comentarioEstrellas" min="1" max="5" required />
+        <label>Fecha:</label>
+        <input type="date" id="comentarioFecha" required />
+        <button type="submit" class="btn">Guardar</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+  function cargarTablaComentarios(salonId) {
+    fetch(`obtener_comentarios.php?salon_id=${salonId}`)
+      .then(res => res.json())
+      .then(data => {
+        const tbody = document.getElementById('tablaComentarios');
+        if (data.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="6">No hay comentarios para este salón.</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = data.map(c => `
+          <tr>
+            <td>${c.id}</td>
+            <td>${c.nombre}</td>
+            <td>${c.texto}</td>
+            <td>${c.estrellas}</td>
+            <td>${c.fecha}</td>
+            <td>
+              <button class="btn btn-edit" data-id="${c.id}">✏️ Editar</button>
+              <button class="btn btn-delete" data-id="${c.id}">🗑️ Eliminar</button>
+            </td>
+          </tr>
+        `).join('');
+
+        // Eliminar comentario
+        document.querySelectorAll('.btn-delete').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.id;
+            if(confirm('¿Seguro que quieres eliminar este comentario?')) {
+              fetch('eliminar_comentario.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ id })
+              })
+              .then(res => res.json())
+              .then(res => {
+                alert(res.mensaje);
+                cargarTablaComentarios(salonId);
+              });
+            }
+          });
+        });
+
+        // Editar comentario
+        document.querySelectorAll('.btn-edit').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.id;
+            const comentario = data.find(c => c.id == id);
+            if(!comentario) return;
+
+            document.getElementById('comentarioId').value = comentario.id;
+            document.getElementById('comentarioNombre').value = comentario.nombre;
+            document.getElementById('comentarioTexto').value = comentario.texto;
+            document.getElementById('comentarioEstrellas').value = comentario.estrellas;
+            document.getElementById('comentarioFecha').value = formatearFechaParaInput(comentario.fecha);
+
+            document.getElementById('modalComentario').classList.remove('hidden');
+          });
+        });
+      });
+  }
+
+  // Función auxiliar para convertir "dd/mm/yyyy" a "yyyy-mm-dd"
+  function formatearFechaParaInput(fecha) {
+    const [d, m, y] = fecha.split('/');
+    return `${y}-${m}-${d}`;
+  }
+
+  // Guardar cambios (editar)
+  document.getElementById('formComentario').addEventListener('submit', e => {
+    e.preventDefault();
+
+    const id = document.getElementById('comentarioId').value;
+    const nombre = document.getElementById('comentarioNombre').value;
+    const texto = document.getElementById('comentarioTexto').value;
+    const estrellas = document.getElementById('comentarioEstrellas').value;
+    const fecha = document.getElementById('comentarioFecha').value;
+    const salonId = document.getElementById('salonIdInput').value;
+
+    fetch('editar_comentario.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id, nombre, texto, estrellas, fecha })
+    })
+    .then(res => res.json())
+    .then(res => {
+      alert(res.mensaje);
+      document.getElementById('modalComentario').classList.add('hidden');
+      cargarTablaComentarios(salonId);
+    });
+  });
+
+  // Botón "Cargar Comentarios"
+  document.getElementById('btnCargar').addEventListener('click', () => {
+    const salonId = document.getElementById('salonIdInput').value;
+    if(!salonId) {
+      alert("Por favor ingresa un ID de salón.");
+      return;
+    }
+    cargarTablaComentarios(salonId);
+  });
+
+  // Cerrar modal
+  document.getElementById('closeModalComentario').addEventListener('click', () => {
+    document.getElementById('modalComentario').classList.add('hidden');
+  });
+
+  // Salir
+  document.getElementById('btnSalir').addEventListener('click', () => {
+    window.close();
+  });
+  </script>
+</body>
+</html>
